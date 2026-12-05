@@ -1,0 +1,48 @@
+[project]
+name = "fpl-agent"
+version = "0.1.0"
+description = "Local, free agent that turns Premier League press conferences, club news and training images into cited FPL team news."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastembed>=0.7",
+    "httpx>=0.27",
+    "langchain>=1.0",
+    "langchain-ollama>=1.0",
+    "langfuse>=3.0",
+    "lingua-language-detector>=2.2.0",
+    "mlx-whisper>=0.4.3",
+    "pydantic>=2.8",
+    "pydantic-settings>=2.4",
+    "rich>=13.7",
+    "sqlite-vec>=0.1.9",
+    "sqlmodel>=0.0.22",
+    "trafilatura>=2.3.1",
+    "typer>=0.12",
+]
+
+[project.scripts]
+fpl = "fpl_agent.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "respx>=0.21",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["llm: needs a local Ollama model (skipped in CI)"]

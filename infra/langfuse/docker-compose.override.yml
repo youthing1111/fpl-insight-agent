@@ -1,0 +1,15 @@
+# Low-memory settings for a single-user Langfuse in a 2 GB Colima VM. Compose merges this
+# file into the official docker-compose.yml (fetched by up.sh, not edited) automatically.
+services:
+  clickhouse:
+    volumes:
+      - ./clickhouse/low-memory.xml:/etc/clickhouse-server/config.d/low-memory.xml:ro
+      - ./clickhouse/low-memory-users.xml:/etc/clickhouse-server/users.d/low-memory.xml:ro
+  langfuse-web:
+    environment:
+      NODE_OPTIONS: --max-old-space-size=512
+  langfuse-worker:
+    environment:
+      NODE_OPTIONS: --max-old-space-size=320
+  langfuse-ai-gateway:
+    profiles: [disabled] # not used here: never started

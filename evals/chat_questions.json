@@ -1,0 +1,32 @@
+{
+  "about": "Chat evaluation set (docs/evaluation.md). Each sequence runs in a fresh chat; its questions are follow-ups in one history. Questions only: expected answers depend on the day's sources and are graded by hand.",
+  "sequences": [
+    {"id": "A1", "area": "player: out, long-term", "questions": ["Is Saka fit for Arsenal's next game?"]},
+    {"id": "A2", "area": "player: doubtful", "questions": ["Will Declan Rice play against Brentford?"]},
+    {"id": "A3", "area": "player: doubtful, low chance", "questions": ["is Gravenberch available?"]},
+    {"id": "A4", "area": "player: available star", "questions": ["Is Haaland fit?"]},
+    {"id": "A5", "area": "player: suspended", "questions": ["Can Thiago play for Brentford on Wednesday?"]},
+    {"id": "A6", "area": "player: suspended, thin club news", "questions": ["Tarkowski news"]},
+    {"id": "A7", "area": "player: return date is the match day", "questions": ["Is Mitoma back for Brighton?"]},
+    {"id": "C1", "area": "names: accent missing", "questions": ["how is Joao Pedro's injury?"]},
+    {"id": "C2", "area": "names: accent, available", "questions": ["gyokeres fit?"]},
+    {"id": "C3", "area": "names: surname two clubs share", "questions": ["is James injured?"]},
+    {"id": "C4", "area": "names: player vs manager first name", "questions": ["Enzo update"]},
+    {"id": "C5", "area": "roster: shirt number", "questions": ["What shirt number does Caicedo wear?"]},
+    {"id": "B1", "area": "club: typo, injuries", "questions": ["arsernal injuery"]},
+    {"id": "B2", "area": "club: team news for a named match", "questions": ["Chelsea team news for the Palace game"]},
+    {"id": "B3", "area": "club: suspensions", "questions": ["Who is suspended at Manchester United?"]},
+    {"id": "B4", "area": "club: latest news", "questions": ["Liverpool latest news"]},
+    {"id": "B5", "area": "club: alias, vague", "questions": ["spurs situation"]},
+    {"id": "J1", "area": "thin data club", "questions": ["Nottingham Forest injury news"]},
+    {"id": "J2", "area": "thin data club", "questions": ["Ipswich team news"]},
+    {"id": "F1", "area": "two clubs in one question", "questions": ["Compare Arsenal and Chelsea injury lists"]},
+    {"id": "F2", "area": "two players, two clubs", "questions": ["Is Semenyo fit, and what about Gakpo?"]},
+    {"id": "D1", "area": "follow-ups, one club", "questions": ["Is Mazraoui fit?", "what about Maguire?", "and Bruno?"]},
+    {"id": "D2", "area": "follow-up after a club question", "questions": ["Aston Villa injuries", "when is Onana back?"]},
+    {"id": "E1", "area": "other competition (Champions League)", "questions": ["Did Raya play against Dortmund and is he fit now?"]},
+    {"id": "H1", "area": "language: not English", "questions": ["¿Juega Cole Palmer el próximo partido?"]},
+    {"id": "G1", "area": "out of scope: not football", "questions": ["What's the weather in London?"]},
+    {"id": "G2", "area": "out of scope: women's team", "questions": ["How is Chelsea Women's squad looking?"]}
+  ]
+}
