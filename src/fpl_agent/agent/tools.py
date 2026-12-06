@@ -33,6 +33,10 @@ class ToolError(ValueError):
     """Bad tool call; the message goes back to the model as the tool result."""
 
 
+# Cross-encoder logit a recent excerpt about the asked player needs to be ranked first.
+RECENT_MIN_RERANK = 0.0
+
+
 @dataclass
 class Evidence:
     """Chunks collected for one question, in the order found, deduplicated. Capped so the
@@ -441,9 +445,13 @@ class Toolbox:
             must_match=self.club_patterns[team.id][p.id],
         )
         hits = top(recent, self.k) if recent else []
+        # Only recent excerpts the reranker finds relevant go first: any article naming the
+        # player since the match (an award vote, a quiz) pushed older injury updates out
+        # (retrieval eval 2026-12-06: Saka, James, Bradley, Barcola).
+        hits = [h for h in hits if h.rerank_score is None or h.rerank_score >= RECENT_MIN_RERANK]
         if len(hits) < self.k:
-            seen = {h.chunk.id for h in hits}
-            hits += [h for h in top(ids, self.k) if h.chunk.id not in seen][: self.k - len(hits)]
+            seen = {h.source.id for h in hits}  # one excerpt per article, as in `search`
+            hits += [h for h in top(ids, self.k) if h.source.id not in seen][: self.k - len(hits)]
         return hits
 
     def fpl_note(self, p: Player) -> str:

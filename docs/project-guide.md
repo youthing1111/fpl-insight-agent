@@ -70,11 +70,7 @@ Commands (`uv run fpl ...`):
 | Command | What |
 |---|---|
 | `fpl doctor` | environment checks (Ollama, models, FPL API, SQLite, Langfuse, ffmpeg) |
-| `fpl roster sync` | FPL roster + status notes + shirt numbers (also automatic when older than 6 h) |
-| `fpl index [CLUB]` | chunk and embed (incremental; `chat` runs it first) |
 | `fpl ingest CHE` / `fpl ingest --all [--workers 4] [--days N]` | fetch, filter, store, transcribe pressers, index |
-| `fpl sources CHE` | what's stored |
-| `fpl status CHE [--all]` | FPL's notes per player |
 | `fpl chat` | the agent chat, every club |
 | `./down.sh` | stop everything (fpl, Langfuse, Colima, Ollama) |
 
@@ -455,7 +451,7 @@ fit `num_ctx` − 512 tokens (3.5 chars/token estimate).
 - **The reply is shown even with no verified quote** (owner, ADR 0015); no fixed "no
   sources"/"withheld" texts.
 - **Streaming** (owner: plain append-only, no live redraw): one dim line per status change
-  (thinking/researching/fetching news/answering), tool steps, then the reply.
+  (thinking/researching/fetching news/answering), warnings (tool steps not shown), then the reply.
   `QuoteStream` holds text until its `[n]` or line end (an unmarked sentence may still turn
   out to be a copy), then checks it: the reply appears sentence by sentence and equals
   `check_quotes` of the whole reply. Sources are printed after.
@@ -501,6 +497,13 @@ and aren't traced.
   scope); `uv run python evals/run_chat_eval.py [--only A1,D1]`; outputs in
   `data/evals/<date>/` (local: scraped text); graded by hand against the evidence the agent
   saw.
+- **Retrieval eval** (`evals/retrieval_labels.json`, 30 queries, relevant articles labelled
+  by hand by URL); `uv run python evals/run_retrieval_eval.py [--only P1,C2]`: precision,
+  recall and MRR at k for the agent's `retrieve` plus ablations (no recency, no reranker,
+  keyword or vector only). 2026-12-06: 0.64 / 0.84 → 0.67 / 0.93 after one excerpt per
+  article, the manutd.com extractor, Porter stemming and the recent-excerpt gate. A
+  relevance cut-off on the reranker score was measured and left off: every threshold lost
+  recall faster than it gained precision (−6: 0.73 / 0.82).
 
 | Run | ✅ / ⚠️ / ❌ | Verified quote | Median / max |
 |---|---|---|---|

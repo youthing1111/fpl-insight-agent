@@ -23,6 +23,10 @@ from fpl_agent.text import fold
 
 RRF_K = 60
 RECENCY_WEIGHT = 0.5
+# Cross-encoder logit an excerpt needs. Off: the retrieval eval sweep (2026-12-06) lost recall
+# faster than it gained precision (-6: 0.67/0.93 -> 0.73/0.82; -4 empties the no-answer
+# queries at 0.78 recall).
+MIN_RERANK = float("-inf")
 _STOP_WORDS = (
     "a an and are as at be been but by can could did do does for from had has have he her "
     "his how i if in is it its me of on or our she so than that the their them they this "
@@ -114,7 +118,8 @@ def search(
     reranker: Reranker | None = None,
     rerank_pool: int = 20,
 ) -> list[Hit]:
-    """Top-k chunks for a question, optionally restricted to candidate chunk `ids`."""
+    """Top-k chunks for a question, at most one per article, optionally restricted to
+    candidate chunk `ids`."""
     if (ids is not None and not ids) or not has_index(session):
         return []
     q = fts_query(question)
@@ -152,6 +157,9 @@ def search(
             embed_document(sources[chunks[i].source_id].title, chunks[i].text) for i in pool_ids
         ]
         rerank = dict(zip(pool_ids, reranker.score(question, passages), strict=True))
+        # Below this the cross-encoder reads the passage as unrelated: no excerpt beats a
+        # junk one (the agent then says the news has nothing and falls back on FPL's note).
+        pool_ids = [i for i in pool_ids if rerank[i] >= MIN_RERANK]
         by_rerank = sorted(pool_ids, key=lambda i: rerank[i], reverse=True)
         in_pool = set(pool_ids)
         dates = [i for i in by_date if i in in_pool]
@@ -160,6 +168,16 @@ def search(
             for rank, cid in enumerate(ranked, start=1):
                 scores[cid] += weight / (RRF_K + rank)
         fused = sorted(pool_ids, key=lambda i: scores[i], reverse=True)
+    # One excerpt per article, its best-ranked chunk: a second chunk of the same article
+    # took a slot from another source (retrieval eval 2026-12-06: recall 0.87 -> 0.94).
+    top, seen = [], set()
+    for i in fused:
+        if chunks[i].source_id in seen:
+            continue
+        seen.add(chunks[i].source_id)
+        top.append(i)
+        if len(top) == k:
+            break
     return [
         Hit(
             chunk=chunks[i],
@@ -169,5 +187,5 @@ def search(
             vec_rank=vec.index(i) + 1 if i in vec else None,
             rerank_score=rerank.get(i),
         )
-        for i in fused[:k]
+        for i in top
     ]

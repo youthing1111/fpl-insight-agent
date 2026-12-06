@@ -22,8 +22,7 @@ Guidance for AI coding assistants working in this repo.
 uv run pytest                          # offline tests
 uv run ruff format && uv run ruff check --fix
 uv run fpl doctor                      # environment check
-uv run fpl ingest CHE && uv run fpl sources CHE
-uv run fpl status CHE                  # FPL's notes (roster auto-syncs when stale)
+uv run fpl ingest CHE
 uv run fpl ingest --all                # every club, fetched in parallel; pressers transcribed
 uv run fpl chat                        # agent chat, cited answers (indexes first)
 uv run pytest -m llm                   # golden tests against local Ollama
@@ -74,8 +73,7 @@ uv run pytest -m llm                   # golden tests against local Ollama
   qwen3's Ollama template then appends " /no_think" to the newest user message only, so
   history questions get it added in code (`loop.think_switch`), or the prompt cache breaks
   at the first earlier question (seen: 1,619 tokens re-read, +9 s per follow-up).
-- Open from M2b: FPL rules/glossary layer (check robots.txt and rendering first), retrieval
-  recall@k eval, a per-quote check that the quote names or follows the player.
+- Open from M2b: FPL rules/glossary layer (check robots.txt and rendering first), a per-quote check that the quote names or follows the player.
 - **M5 in progress (ADR 0011, 0013, 0014):** `agent/` = LangChain `create_agent` (`loop.py`, ADR 0014;
   no multi-agent) whose final reply IS the answer (no separate answer call), tools
   `retrieve` / `query_db` (`tools.py`), limits (`limits.py`) applied in the `_Limits`
@@ -94,7 +92,7 @@ uv run pytest -m llm                   # golden tests against local Ollama
   forced retrieval in code** and no code check/flag on replies that used no tools; `k` is
   config (`FPL_RETRIEVE_K`), not a tool argument; chat answers are normal prose, "clear and
   concise" (no sentence limit), at least one verbatim quote with [n], sources listed at the
-  end, in the question's language; chat output is plain append-only streaming (no live view or redraw; owner decision): one dim line per status change (thinking/researching/answering), tool steps, then the reply streamed raw, quotes checked span by span as it streams (`kb.answer.QuoteStream`, same result as `check_quotes`), sources printed after; no
+  end, in the question's language; chat output is plain append-only streaming (no live view or redraw; owner decision): one dim line per status change (thinking/researching/answering), warnings (tool steps not shown), then the reply streamed raw, quotes checked span by span as it streams (`kb.answer.QuoteStream`, same result as `check_quotes`), sources printed after; no
   banner, slash commands or footer in chat; thinking off (thinking
   on one call was tried and rejected).
   History: last 10 turns as messages WITH tool calls and results (old turns as a context
@@ -109,6 +107,12 @@ uv run pytest -m llm                   # golden tests against local Ollama
   first, roster facts may start with `query_db`, shared-surname hint, other clubs' players
   tagged). Then (runs 5-7, targeted): own-club-only lists, match-for-timing rule,
   status word first, follow-up note, partial-name hint; final full run stopped at 14/30.
+- **Retrieval eval** (`evals/retrieval_labels.json`: 30 queries, articles labelled by hand by URL
+  on the 2026-12-06 database; `uv run python evals/run_retrieval_eval.py [--only P1]`):
+  precision / recall / MRR at k for the agent's `retrieve` and search ablations. 2026-12-06:
+  `retrieve` 0.64 / 0.84 / 0.84, then 0.67 / 0.93 / 0.88 after one-excerpt-per-article, the
+  manutd.com extractor, Porter stemming and the recent-player-excerpt gate (CHANGELOG lists
+  what was tried and dropped). Articles ingested later are unlabelled (count as not relevant).
 - **Golden tests** (`tests/test_golden.py`) run the agent (`run_agent`); 2 of 3 pass
   (2026-12-05); `negation-not-yet-fit` fails: the reply quotes but gives no status word. All-clubs evaluation: `docs/evaluation-2026-11-25.md`.
 - **Speed** (16 GB M2, warm): ~18–20 s first question, ~31 s follow-up, ~43 s when a turn is

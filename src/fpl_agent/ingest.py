@@ -24,6 +24,7 @@ from fpl_agent.filters import exclusion_reason, men_names, page_tags
 from fpl_agent.http import PoliteClient
 from fpl_agent.kb.store import delete_chunks, index_club
 from fpl_agent.llm import Embedder
+from fpl_agent.sources.club_pages import club_page_text
 from fpl_agent.sources.club_sites import CLUB_SITE_TAG, discover_club_site
 from fpl_agent.sources.photos import is_training_gallery, photo_lines
 from fpl_agent.sources.pl_video import (
@@ -52,11 +53,14 @@ class IngestReport:
     pressers: int = 0  # press-conference videos transcribed (M4)
 
 
-def extract_text(html: str) -> str | None:
-    result = trafilatura.extract(html, output_format="json", include_comments=False)
-    if not result:
-        return None
-    text = json.loads(result).get("text", "").strip()
+def extract_text(html: str, url: str = "") -> str | None:
+    """Article text: a per-domain extractor where trafilatura reads the wrong part of the
+    page (`sources.club_pages`), else trafilatura."""
+    text = club_page_text(url, html) if url else None
+    if text is None:
+        result = trafilatura.extract(html, output_format="json", include_comments=False)
+        text = json.loads(result).get("text", "") if result else ""
+    text = text.strip()
     return text if len(text) >= MIN_TEXT_CHARS else None
 
 
@@ -284,7 +288,7 @@ def ingest_club(
                 if source.published_at < since:  # an old article updated recently: skip
                     report.skipped += 1  # (its cached HTML stays, so no refetch next time)
                     continue
-            text = extract_text(html)
+            text = extract_text(html, item.url)
             page = page_tags(html)
             reason = exclusion_reason(
                 title=source.title or "",

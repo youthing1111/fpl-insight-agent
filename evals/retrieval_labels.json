@@ -1,0 +1,423 @@
+{
+ "labelled": "2026-12-06",
+ "db_window": "2026-11-09..2026-12-05",
+ "relevance": "source level: the article states the asked player's injury, suspension, fitness or return (P*), or the club's current team news (C*). Line-ups, match reports and incidental mentions are not relevant. An empty list means no stored article answers it. MUN queries re-labelled after the manutd.com extractor (2026-12-06).",
+ "queries": [
+  {
+   "id": "P1",
+   "club": "ARS",
+   "query": "Saka injury update",
+   "player": "Saka",
+   "relevant": [
+    "https://www.arsenal.com/news/artetas-update-on-saka-saliba-and-zubimendi-aeGpX1u8JqKG",
+    "https://www.arsenal.com/news/every-word-from-artetas-pre-brentford-press-conference-a1vPy0h0WoZW",
+    "https://www.arsenal.com/news/every-word-of-artetas-pre-city-press-conference-aLDWA2M6QpnC",
+    "https://www.arsenal.com/news/injury-update-who-will-be-fit-to-face-spurs-agNiu2S4AQKa",
+    "https://www.arsenal.com/news/mikel-arteta-issues-update-on-declan-rice-aFxGi3A1HS2s",
+    "https://www.arsenal.com/news/preview-arsenal-v-borussia-dortmund-ak1y01e28ux5",
+    "https://www.arsenal.com/news/preview-arsenal-v-manchester-city-aXLun3X7jvs4",
+    "https://www.arsenal.com/news/preview-brentford-v-arsenal-atvJm4S6sR84",
+    "https://www.arsenal.com/news/preview-tottenham-hotspur-v-arsenal-acqRx8o7Zy6O",
+    "https://www.arsenal.com/news/team-news-gyokeres-starts-against-dortmund-aaNmK8K8cy91"
+   ]
+  },
+  {
+   "id": "P2",
+   "club": "TOT",
+   "query": "Tel ankle injury",
+   "player": "Mathys Tel",
+   "relevant": [
+    "https://www.tottenhamhotspur.com/news/1234486/team-news-bergvall-savio-udogie-available-tel-and-tosin-out-of-ipswich-clash",
+    "https://www.tottenhamhotspur.com/news/1235566/spurs-vs-ipswich-every-word-of-roberto-de-zerbis-pre-match-press-conference",
+    "https://www.tottenhamhotspur.com/news/1269721/team-news-bergvall-tosin-available-maddison-latest-ahead-of-fulham",
+    "https://www.tottenhamhotspur.com/news/1269734/spurs-vs-fulham-every-word-of-roberto-de-zerbis-pre-match-press-conference",
+    "https://www.tottenhamhotspur.com/news/1269775/spurs-vs-fulham-how-to-watch-team-news-kit-colours-key-information",
+    "https://www.tottenhamhotspur.com/news/1270008/de-zerbis-latest-on-maddison-ahead-of-north-london-derby",
+    "https://www.tottenhamhotspur.com/news/1270009/spurs-1-1-fulham-every-word-of-roberto-de-zerbis-post-match-press-conference",
+    "https://www.tottenhamhotspur.com/news/1270073/spurs-vs-arsenal-how-to-watch-team-news-kit-colours-key-information",
+    "https://www.tottenhamhotspur.com/news/1270173/gallery-tel-back-in-training-as-team-prepares-for-north-london-derby"
+   ]
+  },
+  {
+   "id": "P3",
+   "club": "BHA",
+   "query": "Dunk injury",
+   "player": "Dunk",
+   "relevant": [
+    "https://www.brightonandhovealbion.com/media-article/every-word-from-fabian-hurzelers-pre-bournemouth-press-conference",
+    "https://www.brightonandhovealbion.com/media-article/every-word-from-hurzelers-pre-forest-press-conference",
+    "https://www.brightonandhovealbion.com/media-article/hurzeler-we-missed-a-little-bit-of-something",
+    "https://www.brightonandhovealbion.com/media-article/mft-match-report-pl-albion-x-newcastle-bhanew",
+    "https://www.brightonandhovealbion.com/media-article/svoboda-im-ready-when-needed",
+    "https://youtu.be/vY3uT3E5aZw?si=5Q764MdyqTuFK2Gg"
+   ]
+  },
+  {
+   "id": "P4",
+   "club": "LEE",
+   "query": "Okafor fitness",
+   "player": "Okafor",
+   "relevant": [
+    "https://www.leedsunited.com/en/news/daniel-farke-provides-fitness-updates-on-stach-okafor-and-calvert-lewin-ahead-of-chelsea",
+    "https://www.leedsunited.com/en/news/the-latest-team-news-and-daniel-farkes-coventry-expectations"
+   ]
+  },
+  {
+   "id": "P5",
+   "club": "CHE",
+   "query": "Reece James knee injury",
+   "player": "Reece James",
+   "relevant": [
+    "https://www.chelseafc.com/en/news/article/all-you-need-to-know-chelsea-vs-crystal-palace-021226",
+    "https://www.chelseafc.com/en/news/article/chelsea-vs-leeds-all-you-need-to-know-26-27",
+    "https://www.chelseafc.com/en/news/article/chelsea-vs-liverpool-all-you-need-to-know-26-27",
+    "https://www.chelseafc.com/en/news/article/latest-update-on-james-and-lacroix-returns-from-alonso",
+    "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-crystal-palace",
+    "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-leeds",
+    "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-liverpool-26-27"
+   ]
+  },
+  {
+   "id": "P6",
+   "club": "LIV",
+   "query": "Bradley knee injury return date",
+   "player": "Conor Bradley",
+   "relevant": [
+    "https://www.liverpoolfc.com/news/chelsea-v-liverpool-team-news-3",
+    "https://www.liverpoolfc.com/news/explained-next-steps-conor-bradley-giovanni-leoni-injury-recovery-liverpool-fc",
+    "https://www.liverpoolfc.com/news/hugo-ekitike-injury-update-21112026",
+    "https://www.liverpoolfc.com/news/liverpool-sunderland-team-news-premier-league",
+    "https://www.liverpoolfc.com/news/liverpools-injury-list-suspensions-and-availability"
+   ]
+  },
+  {
+   "id": "P7",
+   "club": "LIV",
+   "query": "Barcola suspension",
+   "player": "Bradley Barcola",
+   "relevant": [
+    "https://www.liverpoolfc.com/news/chelsea-v-liverpool-team-news-3",
+    "https://www.liverpoolfc.com/news/liverpool-sunderland-team-news-premier-league",
+    "https://www.premierleague.com/en/news/4771117/time-to-invest-in-liverpool"
+   ]
+  },
+  {
+   "id": "P8",
+   "club": "BRE",
+   "query": "Wilson injury",
+   "player": "Callum Wilson",
+   "relevant": [
+    "https://www.brentfordfc.com/en/news/analysis-manchester-united-0-brentford-4-premier-league-dango-ouattara-callum-wilson",
+    "https://www.brentfordfc.com/en/news/first-team-brentford-v-manchester-city-premier-league-06-12-2026-team-news-igor-thiago-callum-wilson",
+    "https://www.brentfordfc.com/en/news/first-team-callum-wilson-injury-update-brentford-v-arsenal-premier-league-02-12-2026",
+    "https://www.brentfordfc.com/en/news/first-team-confirmed-brentford-v-arsenal-premier-league-team-news-02-12-2026",
+    "https://www.brentfordfc.com/en/news/first-team-keith-andrews-callum-wislon-yehor-yarmoliuk-injury-update",
+    "https://www.brentfordfc.com/en/news/match-reports-brentford-1-arsenal-1-premier-league-02-12-2026",
+    "https://www.premierleague.com/en/news/4783340/andrews-thiago-in-a-really-good-place-but-huge-blow-for-wilson"
+   ]
+  },
+  {
+   "id": "P9",
+   "club": "AVL",
+   "query": "Onana knee injury",
+   "player": "Onana",
+   "relevant": [
+    "https://avfc.co.uk/news/2026/december/01/prematch-team-news-for-everton-encounter/",
+    "https://avfc.co.uk/news/2026/december/02/prematch-midweek-action-at-villa-park/",
+    "https://avfc.co.uk/news/2026/december/05/prematch-back-at-home-for-the-second-time-in-four-days/",
+    "https://avfc.co.uk/news/2026/november/18/interviews-its-been-amazing-so-far-amadou-onana/",
+    "https://avfc.co.uk/news/2026/november/18/news-amadou-onana-signs-new-deal/",
+    "https://avfc.co.uk/news/2026/november/20/prematch-emery-previews-sunderland-encounter/",
+    "https://avfc.co.uk/news/2026/november/20/prematch-team-news-for-black-cats-battle/",
+    "https://avfc.co.uk/news/2026/november/21/prematch-returning-to-premier-league-affairs-at-villa-park/",
+    "https://avfc.co.uk/news/2026/november/23/prematch-team-news-for-galatasaray-encounter/",
+    "https://avfc.co.uk/news/2026/november/24/prematch-back-in-istanbul-on-matchday-five/",
+    "https://avfc.co.uk/news/2026/november/27/prematch-team-news-for-tractor-boys-test/",
+    "https://avfc.co.uk/news/2026/november/28/prematch-saturday-night-action-at-portman-road/",
+    "https://www.avfc.co.uk/news/2026/december/04/prematch-team-news-for-palace-clash/"
+   ]
+  },
+  {
+   "id": "P10",
+   "club": "SUN",
+   "query": "Mukiele injury",
+   "player": "Mukiele",
+   "relevant": [
+    "https://www.safc.com/news/2026/december/02/le-bris-/",
+    "https://www.safc.com/news/2026/december/02/nordi-mukiele-injury-update-after-liverpool-clash/",
+    "https://www.safc.com/news/2026/december/03/full-sunderland-injury-update-ahead-of-derby-day/",
+    "https://www.safc.com/news/2026/december/03/hume--we-ll-be-ready-for-newcastle/",
+    "https://www.safc.com/news/2026/december/03/le-bris-on-the-sunderland-spirit/",
+    "https://www.safc.com/news/2026/december/04/team-news--newcastle-vs-sunderland/"
+   ]
+  },
+  {
+   "id": "P11",
+   "club": "MCI",
+   "query": "Kovacic fitness",
+   "player": "Mateo Kovacic",
+   "relevant": []
+  },
+  {
+   "id": "P12",
+   "club": "HUL",
+   "query": "Stroud calf injury",
+   "player": "Stroud",
+   "relevant": [
+    "https://www.wearehullcity.co.uk/news/2026/december/04/match-preview-afc-bournemouth-a/"
+   ]
+  },
+  {
+   "id": "P13",
+   "club": "EVE",
+   "query": "Tarkowski suspended",
+   "player": "Tarkowski",
+   "relevant": [
+    "https://www.evertonfc.com/news/2026/december/03/-frustrated--pickford-keen-to-move-on-quickly/",
+    "https://www.evertonfc.com/news/2026/december/04/everton-team-news-for-fulham-clash/",
+    "https://www.evertonfc.com/news/2026/november/24/O-Brien-s--No-Excuses--Verdict---Merseyside-Derby-Message/",
+    "https://www.evertonfc.com/news/2026/november/27/everton-team-news-revealed-for-merseyside-derby/",
+    "https://www.evertonfc.com/news/2026/november/29/derby-report/",
+    "https://www.evertonfc.com/news/2026/november/29/four-changes-to-everton-xi-for-249th-merseyside-derby/",
+    "https://www.premierleague.com/en/news/4771610#EVELIV"
+   ]
+  },
+  {
+   "id": "P14",
+   "club": "CRY",
+   "query": "Sarr groin injury",
+   "player": "Ismaila Sarr",
+   "relevant": [
+    "https://www.cpfc.co.uk/news/first-team/team-news-frank-gives-first-update-as-palace-manager/",
+    "https://www.cpfc.co.uk/news/first-team/team-news-frank-provides-an-update-ahead-of-real-sociedad/"
+   ]
+  },
+  {
+   "id": "P15",
+   "club": "MUN",
+   "query": "Rashford hip injury",
+   "player": "Rashford",
+   "relevant": [
+    "https://www.manutd.com/en/news/bruno-fernandes-misses-pre-brentford-training-update",
+    "https://www.manutd.com/en/news/early-team-news-for-coventry-clash",
+    "https://www.manutd.com/en/news/every-word-pcohettino-press-conference-utd-brentford-27-nov-2026",
+    "https://www.manutd.com/en/news/he-could-make-a-real-impact-joshua-zirkzee-sporting-lisbon",
+    "https://www.manutd.com/en/news/how-to-watch-and-follow-newcastle-v-united",
+    "https://www.manutd.com/en/news/how-to-watch-and-follow-sporting-v-united-26-november",
+    "https://www.manutd.com/en/news/how-to-watch-and-follow-united-v-brentford-28-november",
+    "https://www.manutd.com/en/news/how-to-watch-and-follow-united-v-coventry",
+    "https://www.manutd.com/en/news/liverpool-v-united-how-to-watch-and-follow-pochettinos-first-game-in-charge",
+    "https://www.manutd.com/en/news/man-utd-travelling-squad-for-lisbon-versus-sporting",
+    "https://www.manutd.com/en/news/marcus-rashford-and-carlos-baleba-take-part-in-gym-session",
+    "https://www.manutd.com/en/news/mauricio-pochettino-i-trust-in-our-fans",
+    "https://www.manutd.com/en/news/michael-carrick-selects-man-united-side-to-face-aston-villa",
+    "https://www.manutd.com/en/news/pochettino-latest-news-on-baleba-and-rashford",
+    "https://www.manutd.com/en/news/pochettino-reveals-positive-benjamin-sesko-conversation",
+    "https://www.manutd.com/en/news/team-news-for-liverpool-v-manchester-united-22-november",
+    "https://www.manutd.com/en/news/team-news-for-united-v-brentford-on-28-nov",
+    "https://www.manutd.com/en/news/team-news-manchester-united-v-coventry-city-december-2026",
+    "https://www.manutd.com/en/news/team-news-newcastle-v-manchester-united-2-dec",
+    "https://www.manutd.com/en/news/training-update-from-carrington-before-Sporting-Lisbon-game"
+   ]
+  },
+  {
+   "id": "P16",
+   "club": "FUL",
+   "query": "Bobb groin injury",
+   "player": "Oscar Bobb",
+   "relevant": [
+    "https://www.fulhamfc.com/news/2026/december/04/matchday-preview-everton/",
+    "https://www.fulhamfc.com/news/2026/november/29/fulham-1-2-bournemouth/",
+    "https://www.fulhamfc.com/news/2026/november/29/post-bournemouth-press-conference/",
+    "https://www.fulhamfc.com/news/2026/november/29/team-news-oscar-bobb-picks-up-groin-injury/"
+   ]
+  },
+  {
+   "id": "P17",
+   "club": "IPS",
+   "query": "Palacios hamstring injury",
+   "player": "Exequiel Palacios",
+   "relevant": [
+    "https://www.itfc.co.uk/news/2026/december/04/palacios-to-miss-a-few-weeks-with-hamstring-knock/"
+   ]
+  },
+  {
+   "id": "P18",
+   "club": "NEW",
+   "query": "Steur illness",
+   "player": "Sean Steur",
+   "relevant": [
+    "https://www.newcastleunited.com/en/news/matthias-jaissles-message-ahead-of-tyne-wear-derby",
+    "https://www.newcastleunited.com/en/news/matthias-jaissles-team-news-update-fernandez-pardo-and-steur-latest-ahead-of-man-united-clash",
+    "https://www.newcastleunited.com/en/news/toon-in-training-hard-at-work-behind-the-scenes-ahead-of-the-tyne-wear-derby"
+   ]
+  },
+  {
+   "id": "P19",
+   "club": "ARS",
+   "query": "Zubimendi hamstring return date",
+   "player": "Zubimendi",
+   "relevant": [
+    "https://www.arsenal.com/news/artetas-update-on-saka-saliba-and-zubimendi-aeGpX1u8JqKG",
+    "https://www.arsenal.com/news/every-word-from-mikel-artetas-pre-tottenham-presser-agz2r3U6s7Q3",
+    "https://www.arsenal.com/news/injury-update-who-will-be-fit-to-face-spurs-agNiu2S4AQKa",
+    "https://www.arsenal.com/news/preview-arsenal-v-borussia-dortmund-ak1y01e28ux5",
+    "https://www.arsenal.com/news/preview-arsenal-v-manchester-city-aXLun3X7jvs4",
+    "https://www.arsenal.com/news/preview-brentford-v-arsenal-atvJm4S6sR84",
+    "https://www.arsenal.com/news/preview-tottenham-hotspur-v-arsenal-acqRx8o7Zy6O",
+    "https://www.arsenal.com/news/team-news-gyokeres-starts-against-dortmund-aaNmK8K8cy91"
+   ]
+  },
+  {
+   "id": "P20",
+   "club": "LIV",
+   "query": "Mac Allister red card ban",
+   "player": "Mac Allister",
+   "relevant": [
+    "https://www.liverpoolfc.com/news/chelsea-v-liverpool-team-news-3",
+    "https://www.liverpoolfc.com/news/liverpool-sunderland-team-news-premier-league"
+   ]
+  },
+  {
+   "id": "P21",
+   "club": "TOT",
+   "query": "Xavi knee injury",
+   "player": "Xavi Simons",
+   "relevant": [
+    "https://www.tottenhamhotspur.com/news/1234486/team-news-bergvall-savio-udogie-available-tel-and-tosin-out-of-ipswich-clash",
+    "https://www.tottenhamhotspur.com/news/1234907/spurs-vs-ipswich-town-how-to-watch-team-news-kit-colours-key-information",
+    "https://www.tottenhamhotspur.com/news/1235566/spurs-vs-ipswich-every-word-of-roberto-de-zerbis-pre-match-press-conference",
+    "https://www.tottenhamhotspur.com/news/1268639/team-news-roberto-on-bergvall-tosin-and-deki-latest-hes-very-close-to-starting-a-game",
+    "https://www.tottenhamhotspur.com/news/1268839/sunderland-vs-spurs-how-to-watch-team-news-kit-colours-key-information",
+    "https://www.tottenhamhotspur.com/news/1269721/team-news-bergvall-tosin-available-maddison-latest-ahead-of-fulham",
+    "https://www.tottenhamhotspur.com/news/1269775/spurs-vs-fulham-how-to-watch-team-news-kit-colours-key-information",
+    "https://www.tottenhamhotspur.com/news/1270008/de-zerbis-latest-on-maddison-ahead-of-north-london-derby",
+    "https://www.tottenhamhotspur.com/news/1270073/spurs-vs-arsenal-how-to-watch-team-news-kit-colours-key-information"
+   ]
+  },
+  {
+   "id": "P22",
+   "club": "CHE",
+   "query": "Palmer fitness",
+   "player": "Palmer",
+   "relevant": []
+  },
+  {
+   "id": "C1",
+   "club": "MUN",
+   "query": "suspensions",
+   "relevant": [
+    "https://www.manutd.com/en/news/bruno-fernandes-misses-pre-brentford-training-update",
+    "https://www.manutd.com/en/news/early-team-news-for-coventry-clash",
+    "https://www.manutd.com/en/news/how-to-watch-and-follow-sporting-v-united-26-november",
+    "https://www.manutd.com/en/news/how-to-watch-and-follow-united-v-brentford-28-november",
+    "https://www.manutd.com/en/news/how-to-watch-and-follow-united-v-coventry",
+    "https://www.manutd.com/en/news/leny-yoro-suspension-removed-red-card-liverpool",
+    "https://www.manutd.com/en/news/man-utd-travelling-squad-for-lisbon-versus-sporting",
+    "https://www.manutd.com/en/news/mauricio-pochettino-names-side-to-face-newcastle",
+    "https://www.manutd.com/en/news/mauricio-pochettino-picks-team-to-face-coventry",
+    "https://www.manutd.com/en/news/michael-carrick-selects-man-united-side-to-face-aston-villa",
+    "https://www.manutd.com/en/news/pochettino-names-starting-xi-for-sporting-test",
+    "https://www.manutd.com/en/news/pochettino-united-team-to-play-liverpool-nov-2026",
+    "https://www.manutd.com/en/news/team-news-for-liverpool-v-manchester-united-22-november",
+    "https://www.manutd.com/en/news/team-news-manchester-united-v-coventry-city-december-2026",
+    "https://www.manutd.com/en/news/team-news-newcastle-v-manchester-united-2-dec",
+    "https://www.manutd.com/en/news/training-update-ahead-of-anfield-clash-nov-2026",
+    "https://www.manutd.com/en/news/training-update-from-carrington-before-Sporting-Lisbon-game"
+   ]
+  },
+  {
+   "id": "C2",
+   "club": "MCI",
+   "query": "team news injuries",
+   "relevant": [
+    "https://www.mancity.com/citytv/mens/enzo-maresca-202627-brentford-manchester-city-press-conference-63931971",
+    "https://www.mancity.com/news/mens/arsenal-v-city-team-news-emirates-2026-63931558",
+    "https://www.mancity.com/news/mens/brentford-v-city-match-preview-pl-5-dec-63931812",
+    "https://www.mancity.com/news/mens/brentford-v-manchester-city-enzo-maresca-team-news-update-63931973",
+    "https://www.mancity.com/news/mens/city-v-napoli-match-preview-ucl-24-nov-63930854",
+    "https://www.mancity.com/news/mens/enzo-maresca-21-november-fulham-press-conference-63930777",
+    "https://www.mancity.com/news/mens/enzo-maresca-arsenal-manchester-city-press-conference-injury-news-63931375",
+    "https://www.mancity.com/news/mens/enzo-maresca-napoli-presser-63931031",
+    "https://www.mancity.com/news/mens/fulham-premier-league-november-2026-match-preview-63930344",
+    "https://www.mancity.com/news/mens/man-city-v-fulham-team-news-and-tactics-premier-league-21-november-63930856",
+    "https://www.mancity.com/news/mens/manchester-city-leeds-united-202627-match-report-63931835",
+    "https://www.mancity.com/news/mens/manchester-city-leeds-united-202627-team-news-63931825",
+    "https://www.mancity.com/news/mens/manchester-city-v-napoli-uefa-champions-league-team-news-63931137"
+   ]
+  },
+  {
+   "id": "C3",
+   "club": "CHE",
+   "query": "injury news ahead of Liverpool",
+   "relevant": [
+    "https://www.chelseafc.com/en/news/article/alonso-on-acheampongs-versatility-and-why-barco-is-very-close-to-starting",
+    "https://www.chelseafc.com/en/news/article/chelsea-vs-liverpool-all-you-need-to-know-26-27",
+    "https://www.chelseafc.com/en/news/article/chelsea-vs-liverpool-key-statistics-and-facts-26-27",
+    "https://www.chelseafc.com/en/news/article/xabi-alonso-confirms-chelsea-team-news-for-liverpool-26-27",
+    "https://www.chelseafc.com/en/news/article/xabi-alonso-issues-update-on-joao-pedro"
+   ]
+  },
+  {
+   "id": "C4",
+   "club": "ARS",
+   "query": "injuries ahead of Tottenham",
+   "relevant": [
+    "https://www.arsenal.com/news/every-word-from-mikel-artetas-pre-tottenham-presser-agz2r3U6s7Q3",
+    "https://www.arsenal.com/news/injury-update-who-will-be-fit-to-face-spurs-agNiu2S4AQKa",
+    "https://www.arsenal.com/news/preview-tottenham-hotspur-v-arsenal-acqRx8o7Zy6O"
+   ]
+  },
+  {
+   "id": "C5",
+   "club": "LIV",
+   "query": "who is injured",
+   "relevant": [
+    "https://www.liverpoolfc.com/news/chelsea-v-liverpool-team-news-3",
+    "https://www.liverpoolfc.com/news/explained-next-steps-conor-bradley-giovanni-leoni-injury-recovery-liverpool-fc",
+    "https://www.liverpoolfc.com/news/hugo-ekitike-injury-update-21112026",
+    "https://www.liverpoolfc.com/news/injury-update-milos-kerkez-available-for-chelsea-clash",
+    "https://www.liverpoolfc.com/news/liverpool-sunderland-team-news-premier-league",
+    "https://www.liverpoolfc.com/news/liverpools-injury-list-suspensions-and-availability",
+    "https://www.liverpoolfc.com/news/pre-everton-injury-update-victor-munoz-cody-gakpo-and-ryan-gravenberch",
+    "https://www.liverpoolfc.com/news/team-news-confirmed-liverpool-line-up-v-sunderland",
+    "https://www.liverpoolfc.com/news/victor-munoz-injury-update"
+   ]
+  },
+  {
+   "id": "C6",
+   "club": "BOU",
+   "query": "team news",
+   "relevant": [
+    "https://www.afcb.co.uk/news/2026/december/02/team-news--adli-and-scott-start-against-seagulls/",
+    "https://www.afcb.co.uk/news/2026/november/25/injury-update--xxx-and-kroupi-added-to-squad/"
+   ]
+  },
+  {
+   "id": "C7",
+   "club": "COV",
+   "query": "injury update",
+   "relevant": [
+    "https://www.ccfc.co.uk/news/2026/december/01/coventry-city-2-0-ipswich-town/",
+    "https://www.ccfc.co.uk/news/2026/november/21/coventry-city-3-2-crystal-palace-/",
+    "https://www.ccfc.co.uk/news/2026/november/26/frank-lampard-provides-squad-update-ahead-of-trip-to-leeds-united/",
+    "https://www.ccfc.co.uk/news/2026/november/28/leeds-united-3-0-coventry-city-/",
+    "https://www.premierleague.com/en/video/4782690/lampard-impressed-by-teams-resilience"
+   ]
+  },
+  {
+   "id": "C8",
+   "club": "NFO",
+   "query": "injury news",
+   "relevant": [
+    "https://www.nottinghamforest.co.uk/news/2026/december/03/glasner-to-discuss-visit-of-brighton/",
+    "https://www.nottinghamforest.co.uk/news/2026/december/04/could-week-14-be-the-time-to-bring-in-yates-/",
+    "https://www.nottinghamforest.co.uk/news/2026/december/04/forest-preview---reds-welcome-seagulls-to-city-ground/",
+    "https://www.nottinghamforest.co.uk/news/2026/december/04/glasner--wood-one-of-the-best/",
+    "https://www.nottinghamforest.co.uk/news/2026/december/04/milenkovi--returns-but-mcatee-ruled-out--latest-team-news/",
+    "https://www.nottinghamforest.co.uk/news/2026/november/30/glasner-provides-positive-update-on-nicol--savona/",
+    "https://www.nottinghamforest.co.uk/news/2026/november/30/when-is-glasner-s-hull-city-press-conference-/"
+   ]
+  }
+ ]
+}

@@ -22,20 +22,14 @@ Window: since last match kickoff 2026-11-21 15:00 UTC
 Chelsea: discovered 16 (7 from the club site), new 9, already stored 3, excluded 4 (not
 first-team: women's/youth/promo), failed 0
   dropped PL retelling 'Player of the Month: …' ≈ club's '… wins Player of the Month' (0.871)
-
-$ fpl status CHE
-Caicedo   DOUBTFUL   Back injury - 75% chance of playing   (FPL's note, attributed)
-...
 ```
 
-Ask in a terminal chat session (`fpl chat`). The agent searches the club's news (each tool
-call is shown) and a local model writes a normal answer with its sources listed at the end;
+Ask in a terminal chat session (`fpl chat`). The agent searches the club's news and a local model writes a normal answer with its sources listed at the end;
 quoted words are checked against the sources in code (a real run, shortened):
 
 ```
 $ fpl chat
 you > Is Reece James fit?
-  → retrieve(query='Reece James fit') · 6 excerpts, 6 new · 1.2s
 Reece James is not fit and remains out for the match against Leeds United. He is still
 recovering from a minor knee surgery and needs some weeks before he can return [5].
 
@@ -105,7 +99,6 @@ command running, like Ollama does:
 ```bash
 . ./activate.sh              # source it: it activates the venv in your shell
 fpl ingest CHE               # Chelsea news since their last match
-fpl sources CHE              # inspect what was stored
 fpl chat CHE                 # ask questions in the terminal
 ```
 
@@ -128,7 +121,6 @@ uv sync
 cp .env.example .env
 uv run fpl doctor            # verify the environment
 uv run fpl ingest CHE        # Chelsea news since their last match
-uv run fpl sources CHE       # inspect what was stored
 uv run fpl chat CHE          # ask questions in the terminal
 ```
 
@@ -146,11 +138,7 @@ colima stop
 |---|---|
 | `fpl doctor` | Checks Ollama, models, FPL API, SQLite, Langfuse, ffmpeg |
 | `fpl db init` | Creates the SQLite database |
-| `fpl roster sync` | Loads teams, players and FPL status notes from FPL, shirt numbers from club squad pages (also runs automatically when older than `FPL_ROSTER_TTL_HOURS`) |
 | `fpl ingest [CLUB] [--days N] [--all] [--workers 4]` | Fetches a club's news (PL feed + club site) since its last match, or the past N days (incremental); transcribes new PL-hosted press conferences (M4) and adds training-photo captions (M6); then indexes it and drops PL retellings of club articles (ADR 0016). `--all`: every club, fetched in parallel |
-| `fpl status [CLUB] [--all]` | FPL's own availability note per current player (attributed to FPL) |
-| `fpl sources [CLUB] [--limit N]` | Lists stored sources, newest first |
-| `fpl index [CLUB]` | Chunks and embeds canonical sources into the knowledge base (incremental; `chat` runs it first) |
 | `fpl chat [CLUB] [--think]` | Agent chat with follow-ups (Ctrl-D to quit). Limits: 90 s and 6 tool calls per question, 200k tokens per session |
 
 `CLUB` is the FPL short name (`CHE`, `ARS`, `LIV`, …); the default comes from `FPL_DEFAULT_CLUB`.

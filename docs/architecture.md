@@ -119,7 +119,7 @@ fpl ingest CHE
 ## Data flow: roster sync
 
 ```
-sync_roster  (fpl roster sync, or automatically when older than FPL_ROSTER_TTL_HOURS)
+sync_roster  (automatically, by ingest and chat, when older than FPL_ROSTER_TTL_HOURS)
   ├─ GET fantasy.premierleague.com/api/bootstrap-static/
   ├─ upsert Team, Player (active=True; players gone from the response → active=False;
   │     existing squad numbers kept, since FPL's are null)
@@ -132,7 +132,7 @@ sync_roster  (fpl roster sync, or automatically when older than FPL_ROSTER_TTL_H
 ## Data flow: index
 
 ```
-index_club  (fpl index, and before every chat)
+index_club  (by ingest, and before every chat)
   ├─ canonical sources: duplicate_of_id IS NULL, no error, text present
   ├─ stale chunks (source now a duplicate or deleted, content_hash changed, other embed
   │     model) → deleted from chunk, chunk_fts, chunk_vec
@@ -170,15 +170,16 @@ message
   │            status for the `player` argument (always) and players the query names, or,
   │            when it names none, FPL's not-fully-available list for the club; FPL notes
   │            numbered [n] too, capped apart from the excerpts (12 each); with a
-  │            `player`, excerpts since the club's last match first, the rest of k from
-  │            the full search; an excerpt naming other clubs' players is tagged with them
+  │            `player`, excerpts since the club's last match first when the reranker
+  │            scores them >= 0 (`RECENT_MIN_RERANK`), the rest of k from the full search; an excerpt naming other clubs' players is tagged with them
   │       query_db(kind) → player | injuries | squad | recent_sources (fixed queries)
   │     no tool called at all → out of scope: the model's own reply, shown unchecked
   ├─ retrieve.search (club-scoped)
-  │     BM25 over chunk_fts (top 30) ─┐
+  │     BM25 over chunk_fts (porter stemming; top 30) ─┐
   │     k-NN over chunk_vec (top 30) ─┼─► RRF (k=60; recency weight 0.5) → top FPL_RERANK_POOL
   │     recency rank of the union ────┘   (query embedded with qwen3-embedding's instruction)
-  │     cross-encoder (MiniLM-L-12, title + chunk) ─► RRF with recency again → top FPL_RETRIEVE_K
+  │     cross-encoder (MiniLM-L-12, title + chunk) ─► RRF with recency again → top FPL_RETRIEVE_K,
+  │       one chunk per article (its best-ranked)
   └─ checks in code (kb.answer.check_quotes) on the reply, against the Evidence: a quoted
         span of 3+ words must appear in its cited source (or any source; quote marks,
         dashes, whitespace, case and accents normalised), otherwise its quote marks are

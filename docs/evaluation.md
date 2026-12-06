@@ -8,7 +8,7 @@ There is no extraction step (ADR 0007): what's evaluated is retrieval and the ci
 | Layer | What it checks | Runs | Since |
 |---|---|---|---|
 | Unit tests | Parsing, paging, HTTP politeness, idempotency | CI, every push | M0 |
-| Retrieval evals | Synthetic articles + questions → the right chunks in the top k (recall@k, MRR), incl. squad-wide questions | Locally, marked `@pytest.mark.llm` (embeddings) | not yet |
+| Retrieval eval | 30 queries (22 player, 8 club-wide) with articles labelled relevant by hand, by URL, on the local database (`evals/retrieval_labels.json`) → precision, recall, MRR at k for the agent's `retrieve` and search ablations (`evals/run_retrieval_eval.py`). Articles ingested after the labelling date count as not relevant | On demand, after retrieval or ingest changes | M5 (2026-12-06) |
 | Golden answer tests | Synthetic articles + question → expected label and cited source (`tests/test_golden.py`); the agent loop itself has only offline tests with a scripted model so far | Locally (needs Ollama), `pytest -m llm` | M2b |
 | Guardrails in code | Every quote in an answer is a verbatim substring of its cited source (`kb/answer.py`); label is a valid enum (JSON schema); in chat quoted spans are checked silently (`check_quotes`: unverified spans lose their quote marks); labels are only checked in `fpl brief` (JSON) | Every answer | M2b, M5 |
 | Manual weekly review | Our labels vs. the actual line-ups | By hand, each gameweek | M3 |
