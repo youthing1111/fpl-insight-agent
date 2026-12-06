@@ -1,6 +1,8 @@
+import threading
 import time
 import uuid
 import warnings
+from contextlib import nullcontext, suppress
 from datetime import timedelta
 from typing import Annotated
 
@@ -8,23 +10,22 @@ import httpx
 import typer
 from rich.console import Console
 from rich.table import Table
-from sqlmodel import Session, col, func, select
+from sqlmodel import Session, select
 
 from fpl_agent.agent.limits import Budget, LimitReached, Limits
-from fpl_agent.agent.loop import Turn, new_toolbox, run_agent
+from fpl_agent.agent.loop import Turn, new_toolbox, run_agent, warm_agent
 from fpl_agent.config import Settings, get_settings
-from fpl_agent.db.models import Player, Source, StatusLabel, Team, utcnow
+from fpl_agent.db.models import Team, utcnow
 from fpl_agent.db.session import get_engine, init_db
 from fpl_agent.doctor import Status, run_checks
 from fpl_agent.fixtures import fetch_fixtures, match_context, schedule, window_start
 from fpl_agent.http import PoliteClient
 from fpl_agent.ingest import PresserConfig, ingest_club, ingest_clubs, last_run
 from fpl_agent.kb.rerank import CrossEncoderReranker
-from fpl_agent.kb.store import index_club, index_stats
+from fpl_agent.kb.store import index_club
 from fpl_agent.llm import OllamaChat, OllamaEmbedder, agent_model
 from fpl_agent.ollama_server import OllamaServer, OllamaUnavailable
 from fpl_agent.roster import as_utc, get_team, roster_is_stale, sync_roster
-from fpl_agent.status import club_status
 from fpl_agent.tracing import chat_turn, langfuse_callbacks
 from fpl_agent.ui import ChatStream, sources_view
 
@@ -33,17 +34,10 @@ warnings.filterwarnings("ignore", message="SOCKS support")
 
 app = typer.Typer(help="FPL team-news agent (local, free).", no_args_is_help=True)
 db_app = typer.Typer(help="Database commands.", no_args_is_help=True)
-roster_app = typer.Typer(help="FPL roster (teams/players) commands.", no_args_is_help=True)
 app.add_typer(db_app, name="db")
-app.add_typer(roster_app, name="roster")
 console = Console()
 
 _STYLE = {Status.OK: "green", Status.WARN: "yellow", Status.FAIL: "red"}
-_LABEL_STYLE = {
-    StatusLabel.OUT: "red",
-    StatusLabel.DOUBTFUL: "yellow",
-    StatusLabel.AVAILABLE: "green",
-}
 Club = Annotated[str | None, typer.Argument(help="FPL short name, e.g. CHE. Default from config.")]
 
 
@@ -77,15 +71,6 @@ def db_init() -> None:
     settings = get_settings()
     init_db(get_engine(settings.db_path))
     console.print(f"[green]Initialised[/] {settings.db_path}")
-
-
-@roster_app.command("sync")
-def roster_sync() -> None:
-    """Load teams, players and FPL status notes from FPL; shirt numbers from club pages."""
-    settings = get_settings()
-    with _session(settings) as session, _client(settings) as client:
-        teams, players = sync_roster(session, client, settings.fpl_api_base)
-    console.print(f"[green]Synced[/] {teams} teams, {players} players")
 
 
 @app.command()
@@ -176,67 +161,6 @@ def _print_report(team: Team, report) -> None:
         console.print(f"  [yellow]failed[/] {url}: {err}")
 
 
-@app.command()
-def status(
-    club: Club = None,
-    all_players: Annotated[bool, typer.Option("--all", help="Include available players.")] = False,
-) -> None:
-    """FPL's own availability note per current player (attributed to FPL)."""
-    settings = get_settings()
-    club = (club or settings.default_club).upper()
-    with _session(settings) as session, _client(settings) as client:
-        if roster_is_stale(session, timedelta(hours=settings.roster_ttl_hours)):
-            sync_roster(session, client, settings.fpl_api_base)
-        team = get_team(session, club)
-        if team is None:
-            console.print(f"[red]Unknown club[/] {club!r}")
-            raise typer.Exit(code=1)
-        rows = club_status(session, team, include_available=all_players)
-        synced = session.exec(select(func.max(Player.updated_at))).one()
-    table = Table(show_header=True, header_style="bold", title=f"{team.name} availability")
-    for name in ("player", "FPL", "FPL note", "FPL updated", "since"):
-        table.add_column(name)
-    for r in rows:
-        if not r.fpl:
-            fpl_label, note, updated, since = "-", "", "-", "-"
-        else:
-            fpl_label = f"[{_LABEL_STYLE.get(r.fpl.label, 'white')}]{r.fpl.label.name}[/]"
-            note = r.fpl.news
-            updated = r.fpl.news_added.strftime("%Y-%m-%d") if r.fpl.news_added else "-"
-            since = r.fpl.synced_at.strftime("%Y-%m-%d %H:%M")
-        table.add_row(r.player.web_name, fpl_label, note, updated, since)
-    console.print(table)
-    console.print(
-        "[dim]FPL columns: fantasy.premierleague.com (FPL editors), not a club quote. "
-        f"'since' = first sync showing this note (UTC). Roster synced {synced:%Y-%m-%d %H:%M}.[/]"
-    )
-
-
-@app.command()
-def sources(
-    club: Club = None,
-    limit: Annotated[int, typer.Option(help="Rows to show.")] = 30,
-) -> None:
-    """List stored sources for a club, newest first."""
-    settings = get_settings()
-    club = (club or settings.default_club).upper()
-    with _session(settings) as session:
-        rows = session.exec(
-            select(Source)
-            .where(Source.club == club)
-            .order_by(col(Source.published_at).desc())
-            .limit(limit)
-        ).all()
-    table = Table(show_header=True, header_style="bold")
-    for name in ("published", "kind", "chars", "title"):
-        table.add_column(name)
-    for s in rows:
-        chars = f"[red]{s.error}[/]" if s.error else str(len(s.text or ""))
-        published = s.published_at.strftime("%Y-%m-%d %H:%M") if s.published_at else "?"
-        table.add_row(published, s.kind, chars, s.title or s.url)
-    console.print(table)
-
-
 # --- M2b knowledge base --------------------------------------------------------------
 
 
@@ -286,17 +210,6 @@ def _chat(settings: Settings, think: bool | None = None) -> OllamaChat:
     )
 
 
-def _ready_team(session: Session, client: PoliteClient, settings: Settings, club: str) -> Team:
-    """Roster fresh, club known, index in line with the stored sources."""
-    _ready_roster(session, client, settings)
-    team = get_team(session, club)
-    if team is None:
-        console.print(f"[red]Unknown club[/] {club!r}")
-        raise typer.Exit(code=1)
-    _ready_index(session, settings, [team])
-    return team
-
-
 def _ready_roster(session: Session, client: PoliteClient, settings: Settings) -> None:
     if roster_is_stale(session, timedelta(hours=settings.roster_ttl_hours)):
         with console.status("Refreshing roster from FPL..."):
@@ -329,17 +242,6 @@ def _ready_index(session: Session, settings: Settings, teams: list[Team]) -> Non
 Think = Annotated[
     bool | None, typer.Option("--think/--no-think", help="qwen3 thinking mode (slower).")
 ]
-
-
-@app.command()
-def index(club: Club = None) -> None:
-    """Chunk and embed a club's canonical sources into the knowledge base (incremental)."""
-    settings = get_settings()
-    club = (club or settings.default_club).upper()
-    with _session(settings) as session, _client(settings) as client:
-        team = _ready_team(session, client, settings, club)
-        chunks, n_sources, model = index_stats(session, team.short_name)
-    console.print(f"[green]{team.name}[/]: {chunks} chunks from {n_sources} sources ({model})")
 
 
 def _budget(settings: Settings) -> Budget:
@@ -392,7 +294,8 @@ def _ask(
                 history,
                 model if model is not None else agent_model(chat),
                 budget,
-                on_step=out.line,
+                # Tool steps ("→ retrieve(...)") are not shown in chat; warnings are.
+                on_step=lambda step: None if step.startswith("→ ") else out.line(step),
                 on_phase=out.status,
                 on_event=on_event,
                 callbacks=callbacks,
@@ -442,6 +345,18 @@ def _refresher(session, client, settings):
     return refresh
 
 
+def _warm_in_background(model, server, with_ingest: bool) -> threading.Thread:
+    """`warm_agent` on a daemon thread; errors are left for the first real call to report."""
+
+    def run() -> None:
+        with suppress(Exception), server.use() if server else nullcontext():
+            warm_agent(model, with_ingest)
+
+    thread = threading.Thread(target=run, name="agent-warm", daemon=True)
+    thread.start()
+    return thread
+
+
 @app.command()
 def chat(think: Think = None) -> None:
     """Interactive team-news chat for every club, in the terminal (local qwen3 via Ollama)."""
@@ -454,7 +369,6 @@ def chat(think: Think = None) -> None:
         _ready_index(session, settings, teams)
         llm = _chat(settings, think)
         budget = _budget(settings)
-        llm.warm_in_background()  # load the answer model while the first question is typed
         if reranker := _reranker(settings):
             reranker.warm_in_background()
         history: list[Turn] = []
@@ -470,6 +384,8 @@ def chat(think: Think = None) -> None:
             console.print(f"[dim]{tracing_off}[/]")
         session_id = str(uuid.uuid4())  # one Langfuse session per chat
         refresher = _refresher(session, client, settings) if settings.agent_ingest else None
+        # Load the model and cache the agent's prompt prefix while the first question is typed.
+        _warm_in_background(model, llm.server, with_ingest=refresher is not None)
         while True:
             try:
                 question = input(

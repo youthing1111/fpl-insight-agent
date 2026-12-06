@@ -74,7 +74,7 @@ every push and PR, with `uv sync --locked`. Commit `uv.lock` whenever dependenci
    `*.cms.admin.*` API).
 2. Add its RSS feed or news sitemap to `CLUB_SITES` in `sources/club_sites.py` (ADR 0016),
    with a synthetic test if the format is new.
-3. Run `uv run fpl ingest <SHORT>` and inspect `uv run fpl sources <SHORT>`.
+3. Run `uv run fpl ingest <SHORT>` and check its report (discovered / new / failed).
 4. If trafilatura output is poor, add a per-domain extractor plus a synthetic test.
 5. Add its squad page and parser to `SQUAD_PAGES` in `sources/club_squads.py` (shirt numbers),
    with a synthetic test.

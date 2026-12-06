@@ -28,7 +28,13 @@ from langchain.agents import create_agent
 from langchain.agents.middleware import AgentMiddleware, ModelRequest, ModelResponse
 from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, ToolMessage
+from langchain_core.messages import (
+    AIMessage,
+    BaseMessage,
+    HumanMessage,
+    SystemMessage,
+    ToolMessage,
+)
 from langchain_core.tools import StructuredTool
 
 from fpl_agent.agent.language import name_words, reply_language
@@ -235,9 +241,14 @@ class _Limits(AgentMiddleware):
 
 def _tools(toolbox: Toolbox) -> list[StructuredTool]:
     """The agent's tools: schemas and descriptions from `AGENT_TOOLS`, run by `Toolbox`."""
+    return _tool_list(bool(toolbox.refresher), toolbox.run)
 
+
+def _tool_list(
+    with_ingest: bool, run: Callable[[str, dict], tuple[str, str]]
+) -> list[StructuredTool]:
     def make(name: str) -> Callable[..., tuple[str, str]]:
-        return lambda **args: toolbox.run(name, args)
+        return lambda **args: run(name, args)
 
     return [
         StructuredTool(
@@ -247,8 +258,21 @@ def _tools(toolbox: Toolbox) -> list[StructuredTool]:
             func=make(spec["function"]["name"]),
             response_format="content_and_artifact",  # (text for the model, UI summary)
         )
-        for spec in [*AGENT_TOOLS, *([INGEST_TOOL] if toolbox.refresher else [])]
+        for spec in [*AGENT_TOOLS, *([INGEST_TOOL] if with_ingest else [])]
     ]
+
+
+def warm_agent(chat: BaseChatModel, with_ingest: bool, now: datetime | None = None) -> None:
+    """Load the model and let Ollama cache the agent's fixed prompt prefix (system prompt +
+    tool schemas, ~1,800 tokens, ~10 s to read on an M2) before the first question, which
+    then reads only its own tokens. Same system text and tools as `run_agent`, or the cache
+    misses; one output token. Not traced."""
+    today = (now or datetime.now(UTC)).strftime("%Y-%m-%d")
+    model = chat.model_copy(update={"num_predict": 1}) if hasattr(chat, "num_predict") else chat
+    tools = _tool_list(with_ingest, lambda _name, _args: ("", ""))
+    model.bind_tools(tools).invoke(
+        [SystemMessage(AGENT_SYSTEM.format(today=today)), HumanMessage("warm-up")]
+    )
 
 
 def run_agent(
