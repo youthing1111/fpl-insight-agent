@@ -53,7 +53,7 @@ URL below:
 | LEE | `/sitemaps/sitemap/0.xml` | `/en/news/<slug>`; skip `/en/news/tag/` |
 | LIV | `/sitemap-news.xml` | |
 | MCI | `/newssitemap.xml` | `/news/mens/`, `/news/womens/` |
-| MUN | `/sitemaps/sitemap/0.xml` and `2.xml` (~10,000 URLs each) | `/en/news/<slug>` |
+| MUN | `/sitemaps/sitemap/0.xml` and `2.xml` (~10,000 URLs each) | `/en/news/<slug>`. Next.js + Contentful: the body is only in the RSC payload (`self.__next_f.push`), at `article.bodyCopy.json` (rich text); trafilatura read navigation and MUTV FAQ text instead (34 of 134 articles). Extracted by `sources/club_pages.py` |
 | NEW | `/sitemaps/latest-news-sitemap.xml` | `/en/news/<slug>` |
 | TOT | `/sitemap/news_1.xml` (newest of 60) | `/news/<id>/<slug>` |
 | BHA | none | No sitemap or RSS (every path returns the app); the listing embeds Contentful JSON. PL feed only |

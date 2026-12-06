@@ -26,15 +26,35 @@ def table_sql(session: Session, name: str) -> str | None:
     ).scalar()
 
 
+# Porter stemming: "suspended" finds "suspension", "injured" finds "injury".
+FTS_TOKENIZE = "porter unicode61 remove_diacritics 2"
+
+
+def ensure_fts(session: Session) -> None:
+    """Create the FTS5 table; one made with another tokenizer is rebuilt from the stored
+    chunks (no re-embedding)."""
+    existing = table_sql(session, "chunk_fts")
+    if existing and FTS_TOKENIZE in existing:
+        return
+    if existing:
+        session.exec(sql("drop table chunk_fts"))
+    session.exec(
+        sql(f"create virtual table chunk_fts using fts5(title, body, tokenize = '{FTS_TOKENIZE}')")
+    )
+    if existing:
+        session.exec(
+            sql(
+                "insert into chunk_fts(rowid, title, body) "
+                "select c.id, coalesce(s.title, ''), c.text from chunk c "
+                "join source s on s.id = c.source_id"
+            )
+        )
+
+
 def ensure_indexes(session: Session, dim: int) -> None:
     """Create the FTS5 and vec0 tables. A different embedding dimension means a different
     model, so the old vectors are dropped (and re-embedded by `index_club`), never mixed."""
-    session.exec(
-        sql(
-            "create virtual table if not exists chunk_fts using fts5("
-            "title, body, tokenize = 'unicode61 remove_diacritics 2')"
-        )
-    )
+    ensure_fts(session)
     existing = table_sql(session, "chunk_vec")
     if existing and f"float[{dim}]" not in existing:
         delete_all_chunks(session)
@@ -90,6 +110,8 @@ def index_club(session: Session, club: str, embedder: Embedder) -> IndexReport:
     """Bring the club's index in line with its canonical sources. Incremental: only sources
     that are new, changed or embedded with another model are (re)embedded."""
     report = IndexReport(model=embedder.model)
+    if table_sql(session, "chunk_fts"):
+        ensure_fts(session)  # an older index: rebuilt with the current tokenizer
     canonical = {
         s.id: s
         for s in session.exec(
@@ -157,9 +179,3 @@ def index_club(session: Session, club: str, embedder: Embedder) -> IndexReport:
     report.indexed = len(todo)
     report.chunks = len(pending)
     return report
-
-
-def index_stats(session: Session, club: str) -> tuple[int, int, str | None]:
-    """(chunks, sources, embedding model) currently indexed for a club."""
-    rows = session.exec(select(Chunk.source_id, Chunk.embed_model).where(Chunk.club == club)).all()
-    return len(rows), len({r[0] for r in rows}), rows[0][1] if rows else None

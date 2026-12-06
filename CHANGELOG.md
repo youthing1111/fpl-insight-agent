@@ -8,6 +8,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning:
 
 ### Added
 
+- **Retrieval eval** (`evals/run_retrieval_eval.py`, `evals/retrieval_labels.json`): 30
+  hand-labelled queries (22 player, 8 club-wide; 3 with no relevant article), precision,
+  recall and MRR at k for the agent's `retrieve` path and search ablations.
 - **Press-conference transcripts (M4)** (`sources/pl_video.py`): PL-hosted club pressers
   (content API video feed, tag `video-source:turnstile`, >= 3 min) → audio-only HLS
   rendition via ffmpeg → `mlx-whisper` large-v3-turbo → `[mm:ss]`-stamped transcript stored
@@ -189,6 +192,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning:
 
 ### Changed
 
+- **Retrieval, measured with the new retrieval eval** (2026-12-06; precision / recall of the
+  agent's `retrieve`, 30 queries): 0.64 / 0.84 before.
+  - One excerpt per article (`search`, and the player path's top-up): 0.92 recall.
+  - FTS5 with Porter stemming ("suspended" finds "suspension"); an older index is rebuilt
+    from the stored chunks, no re-embedding. Keyword-only recall 0.71 -> 0.77; final
+    unchanged.
+  - A player's post-last-match excerpts go first only when the reranker scores them >= 0
+    (an award vote or quiz naming the player had pushed injury updates out).
+  - Result after the Man Utd fix below: 0.67 / 0.93.
+  - Tried and not kept: a relevance cut-off on the reranker score (`MIN_RERANK`, off;
+    -6: 0.73 / 0.82), a code-written context line per chunk (club, date, players; no change
+    at 0.67 / 0.93, worse when given to the reranker), `BAAI/bge-reranker-v2-m3-int8`
+    (0.66 / 0.92, 4x slower on CPU).
+
 - **`retrieve` needs a `query`** (required in the schema and checked in code: a call
   without one is an error back to the model). qwen3:8b had answered an injury question
   from the club's newest articles (a shop ad and an under-21 item among them).
@@ -238,6 +255,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning:
 
 ### Removed
 
+- **`fpl roster sync`, `fpl status`, `fpl sources`, `fpl index`** (owner decision,
+  2026-12-06): the roster still syncs and the index still builds automatically (`ingest`,
+  `chat`); FPL's notes reach the user through the agent. `kb.store.index_stats` is gone.
+- Chat no longer prints tool steps (`→ retrieve(...)`); warnings still show.
+
 - **`fpl brief`** (owner decision, 2026-12-05): `brief.py`, the command, its table renderer,
   the `BRIEF_*` prompts and tests. The chat answers the same questions.
 
@@ -249,6 +271,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning:
 - The `player_signal` table from 0.1.0 (ADR 0007).
 
 ### Fixed
+
+- **Man Utd article text** (`sources/club_pages.py`): manutd.com bodies are read from the
+  page's Next.js payload (Contentful rich text); trafilatura had stored navigation text for
+  34 of 134 articles. Re-ingest MUN (delete its sources first) to repair an existing database.
 
 - **`retrieve` without `query`** (qwen3:8b left it out in ~1 in 4 calls, costing a retry):
   with only `player`, the player's name is searched; with only `club`, its newest articles
